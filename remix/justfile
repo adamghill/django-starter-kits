@@ -1,0 +1,19 @@
+# List commands
+_default:
+    just --list --unsorted --justfile {{ justfile() }}
+
+# Create the database, or update it
+migrate:
+    uv run --env-file .env python manage.py migrate
+
+# Load a few example posts
+demo: migrate
+    uv run --env-file .env python manage.py loaddata demo
+
+# Run the development server
+serve: migrate
+    uv run --env-file .env python manage.py runserver
+
+# Run the tests
+test *ARGS:
+    uv run pytest {{ ARGS }}

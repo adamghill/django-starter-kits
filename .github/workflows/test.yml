@@ -1,0 +1,48 @@
+name: test
+
+# Draft PRs don't run CI: steps are verified locally while in draft, and the full matrix runs
+# once a PR is marked ready for review (and on every later push), then again on main. A change to
+# docs only runs nothing.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+
+# A new push to a PR cancels the PR's older run. Runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The versions Django 6.1 supports. The projects get the newest releases of their libraries.
+        python: ["3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }} # sets UV_PYTHON, which overrides .python-version
+      - name: Install from uv.lock
+        run: uv sync --locked
+      - name: Create projects and run their tests
+        run: uvx --from rust-just just test
+
+  lint:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: Install from uv.lock
+        run: uv sync --locked
+      - name: Lint
+        run: uvx --from rust-just just lint

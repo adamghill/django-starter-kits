@@ -1,0 +1,25 @@
+[project]
+name = "remix"
+version = "0.1.0"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+    "django>=6.1,<6.2",
+    "dj-angles>=0.29.1",
+    "dj-cinch>=0.2.0",
+    "dj-lite>=1.4.0",
+    "dj-raincheck>=0.6.0",
+    "dj-toml-settings>=0.6.0",
+    "dj-typed-models>=0.1.0",
+    "django-fbv>=0.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "pytest-django>=4.11",
+]
+
+[tool.pytest]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]

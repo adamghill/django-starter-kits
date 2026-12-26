@@ -1,0 +1,20 @@
+<dj-extends parent="blog/base.html" />
+
+<dj-block name="title">{{ post.title }}</dj-block>
+
+<dj-block name="content">
+<h1>{{ post.title }}</h1>
+<p class="date">{{ post.author }}, {{ post.published_date|date }}</p>
+{{ post.text|linebreaks }}
+
+<h2>Comments</h2>
+<div dj-for="comment in post.comments.all">
+  <dj-blog/comment no-wrap />
+</div>
+<p dj-empty>No comments yet.</p>
+
+<dj-form method="post" csrf>
+  {{ form.as_p }}
+  <button>Add comment</button>
+</dj-form>
+</dj-block>

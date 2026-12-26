@@ -1,0 +1,20 @@
+[project]
+name = "api"
+version = "0.1.0"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+    "django>=6.1,<6.2",
+    "djangorestframework>=3.18",
+    "drf-spectacular>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "pytest-django>=4.11",
+]
+
+[tool.pytest]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]

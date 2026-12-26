@@ -1,0 +1,7 @@
+[
+  {"model": "auth.user", "fields": {"username": "demo", "email": "demo@example.com", "password": "!"}},
+  {"model": "blog.post", "pk": 1, "fields": {"author": ["demo"], "title": "Hello, world", "text": "The first post.\n\nIt has two paragraphs.", "created_date": "2025-01-01T09:00:00Z", "published_date": "2025-01-01T10:00:00Z"}},
+  {"model": "blog.post", "pk": 2, "fields": {"author": ["demo"], "title": "A second post", "text": "There is more to say.", "created_date": "2025-02-01T09:00:00Z", "published_date": "2025-02-01T10:00:00Z"}},
+  {"model": "blog.post", "pk": 3, "fields": {"author": ["demo"], "title": "A draft", "text": "Only its author can see this.", "created_date": "2025-03-01T09:00:00Z", "published_date": null}},
+  {"model": "blog.comment", "pk": 1, "fields": {"post": 1, "author": "Ada", "text": "Welcome!", "created_date": "2025-01-02T09:00:00Z"}}
+]

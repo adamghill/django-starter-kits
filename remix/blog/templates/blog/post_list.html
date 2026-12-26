@@ -1,0 +1,12 @@
+<dj-extends parent="blog/base.html" />
+
+<dj-block name="content">
+<h1>Blog</h1>
+<ul class="posts">
+  <li dj-for="post in posts">
+    <a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a> by {{ post.author }}
+    <span class="date">{{ post.published_date|date }}</span>
+  </li>
+  <li dj-empty>No posts yet.</li>
+</ul>
+</dj-block>
