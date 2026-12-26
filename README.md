@@ -1,6 +1,6 @@
-# django-new-starter-kits
+# django-starter-kits
 
-Starter kits for [django-new](https://github.com/adamghill/django-new).
+Starter kits for Django, made for [django-new](https://github.com/adamghill/django-new).
 
 Each kit is the same small blog, with posts and comments, so they are easy to compare.
 
@@ -13,11 +13,18 @@ Each kit is the same small blog, with posts and comments, so they are easy to co
 ## Create a project
 
 ```bash
-git clone https://github.com/adamghill/django-new-starter-kits
-uvx django-new --starter=django-new-starter-kits/remix mysite ./mysite
+git clone https://github.com/adamghill/django-starter-kits
+uvx django-new --starter=django-starter-kits/remix mysite ./mysite
 ```
 
 To use another kit, replace `remix` with its name.
+
+The kits also work with Django's own command, which doesn't create `README.md` and `.env`:
+
+```bash
+mkdir mysite
+uvx --from django django-admin startproject --template=django-starter-kits/remix mysite ./mysite
+```
 
 ## Add a kit
 
