@@ -26,6 +26,19 @@ mkdir mysite
 uvx --from django django-admin startproject --template=django-starter-kits/remix --name=pyproject.toml mysite ./mysite
 ```
 
+## Community starters
+
+These are made by other people, and also work with `--starter`:
+
+| starter | what it is |
+|---|---|
+| [wsvincent/lithium](https://github.com/wsvincent/lithium) | A website with django-allauth, Bootstrap 5, django-crispy-forms and WhiteNoise. Change `SECRET_KEY` in `settings.py` and the name in `pyproject.toml` afterwards, because they are the same in every project |
+| [jefftriplett/django-startproject](https://github.com/jefftriplett/django-startproject) | Docker Compose, Postgres, Tailwind CSS, django-q2 and a justfile. Needs Python 3.14 |
+
+```bash
+uvx django-new --starter=wsvincent/lithium mysite ./mysite
+```
+
 ## Add a kit
 
 Each top-level folder with a `manage.py` is a kit. Everything in it is copied into new projects, so
