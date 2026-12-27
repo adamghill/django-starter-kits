@@ -31,8 +31,8 @@ Schemas check types, but not things like blank values. `save()` in `blog/api.py`
 
 ## Make it yours
 
-- Change `name` in `pyproject.toml`: it's always `api`. django-new's `--python` and `--django` options
-  have no effect.
+- `pyproject.toml` sets the Python and Django versions, so django-new's `--python` and `--django`
+  options have no effect.
 - `blog` is an example app. Build on it, or replace it: remove the folder and `tests/test_blog.py`,
   then its lines in `config/`.
 - Logging in uses Django's sessions, which suits a frontend on the same domain. For other clients,

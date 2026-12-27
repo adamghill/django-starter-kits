@@ -60,7 +60,7 @@ wheels = [
 
 [[package]]
 name = "django-new"
-version = "0.7.0"
+version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
@@ -70,9 +70,9 @@ dependencies = [
     { name = "tomlkit" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/26/2c/7a679b46e6654370fa81bf92403d3abd0c06268464c00a385fd2beb0da8d/django_new-0.7.0.tar.gz", hash = "sha256:97a3858918ae94ecd06c4afcf8391bd4f01e3a77a95a948d5bdabd5bd1684c04", size = 22651, upload-time = "2026-12-26T20:59:32.966Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/a4/a01d18b1d278bd9c76360eb5e4add9ff90a9262cc2187cc3e0df6802ca71/django_new-0.8.0.tar.gz", hash = "sha256:ac413a9387f54f248763e70d89f17d74e8809175b505d21e4e9d37eafa7ab0e8", size = 26192, upload-time = "2026-12-26T23:27:28.384Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/9b/7cc7ba7a0e2539f0013e4424f3083c8cfc56575668a03a4ce6a8956a9051/django_new-0.7.0-py3-none-any.whl", hash = "sha256:a2d9a2e362b2b35f2b371e5828ce2f4d9e9aed4c3e36daf22b07802596c572c1", size = 30576, upload-time = "2026-12-26T20:59:32.046Z" },
+    { url = "https://files.pythonhosted.org/packages/79/90/cf31384585bf0ccba22d3f7d122532ae24a4232e1cec6f2dffb938a205b2/django_new-0.8.0-py3-none-any.whl", hash = "sha256:e5ef0ad1a1642be0320ef9713949ec18aa9d4e4ff4c0768f359057b85814d241", size = 34850, upload-time = "2026-12-26T23:27:27.065Z" },
 ]
 
 [[package]]
@@ -91,7 +91,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "django-new", specifier = ">=0.7.0" },
+    { name = "django-new", specifier = ">=0.8.0" },
     { name = "pytest" },
     { name = "ruff" },
 ]

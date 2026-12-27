@@ -8,7 +8,7 @@ license = { text = "MIT" }
 authors = [{ name = "Adam Hill" }]
 
 [dependency-groups]
-dev = ["django-new>=0.7.0", "pytest", "ruff"]
+dev = ["django-new>=0.8.0", "pytest", "ruff"]
 
 [tool.uv]
 package = false

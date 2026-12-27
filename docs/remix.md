@@ -25,8 +25,8 @@ Without [just](https://just.systems/), run the commands in the project's `justfi
 
 ## Make it yours
 
-- Change `name` in `pyproject.toml`. django-new only fills in names in `.py` files, so it's always
-  `remix`. For the same reason, django-new's `--python` and `--django` options have no effect.
+- `pyproject.toml` sets the Python and Django versions, so django-new's `--python` and `--django`
+  options have no effect.
 - `blog` is an example app. Build on it, or replace it: remove the folder and
   `tests/test_blog.py`, then its lines in `django.toml` and `config/urls.py`.
 - Before you deploy, set `ENVIRONMENT=production` and `SECRET_KEY`, and list your domain in

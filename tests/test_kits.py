@@ -19,6 +19,11 @@ def test_its_tests_pass(project_from, kit):
 
 
 @pytest.mark.parametrize("kit", KITS)
+def test_project_name(project_from, kit):
+    assert 'name = "mysite"' in (project_from(kit) / "pyproject.toml").read_text()
+
+
+@pytest.mark.parametrize("kit", KITS)
 def test_env_file(project_from, kit):
     project = project_from(kit)
     code = "from django.conf import settings; print(settings.DEBUG, settings.SECRET_KEY)"
